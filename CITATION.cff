@@ -12,6 +12,17 @@ authors:
     family-names: "Umesha"
 version: "1.0.1"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25637653"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25636995"
+    description: "Concept DOI: all versions of this software"
+  - type: doi
+    value: "10.5281/zenodo.25636996"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25637653"
+    description: "Version 1.0.1"
 license: MIT
 repository-code: "https://github.com/git-shreyas/hidden_mechanical_state"
 keywords:
