@@ -34,7 +34,7 @@ def nets():
     hd(q,.5,'time'); hd(q,2.4,'130 sine\nunits'); hd(q,4.5,'6 outputs,\ndisplacement'); hd(q,8.1,'loss terms'); fan(q,.5,[3.3],2.4,Ys); fan(q,2.4,Ys,4.5,Yu)
     dot(q,.5,3.3,LG,'$t$'); [dot(q,2.4,y,LV,'sin') for y in Ys]; [dot(q,4.5,y,LG,s) for y,s in zip(Yu,('$u_1$','$u_2$','$u_6$'))]; dots(q,2.4,2.5); dots(q,4.5,2.95)
     q.plot([4.95,5.45],[3.3,3.3],color=INK,lw=.7); q.plot([5.45,5.45],[2.0,4.6],color=INK,lw=.7); [arr(q,(5.45,y),(6.05,y)) for y in(4.6,3.3,2.0)]
-    box(q,6.1,4.6,4,.95,LG,'data misfit','three accelerations'); box(q,6.1,3.3,4,.95,LG,'initial conditions','at rest'); box(q,6.1,2.0,4,.95,LG,r'$\lambda\,\times$ physics residual','at 700 instants')
+    box(q,6.1,4.6,4,.95,LG,'data misfit','three accelerations'); box(q,6.1,3.3,4,.95,LG,'initial conditions','at rest'); box(q,6.1,2.0,4,.95,LG,r'$\kappa\,\times$ physics residual','at 700 instants')
     arr(q,(8.1,1.0),(8.1,1.5)); box(q,5.3,.5,4.8,.95,LV,'15 structural parameters','10 stiffness, 4 self-stress, 1 damping')
     q=a[1]; Y3=[4.7,3.9,2.0]; hd(q,.85,'record'); hd(q,2.75,'20 principal\ncomponents'); hd(q,4.55,'64 tanh\nunits'); hd(q,6.0,'64 tanh\nunits'); hd(q,8.1,'7 outputs')
     box(q,.1,3.3,1.5,.95,LG,'motion','1 % noise'); arr(q,(1.65,3.3),(2.35,3.3)); fan(q,2.75,Y3,4.55,Y3); fan(q,4.55,Y3,6.0,Y3); fan(q,6.0,Y3,6.95,[4.3,2.3],r1=0)
@@ -70,7 +70,7 @@ def est():
     for k,m in enumerate(M):
         r=[q for q in R if q['method']==m and q['start']==0]
         for d,key,c,s,l in((-.16,'err_t_visible',B,'o','visible part'),(.16,'err_t_hidden',O,'s','part in $K$')): v=num(r,key); a.plot(v,k+d+rng.uniform(-.07,.07,len(v)),s,ms=3,color=c,mec='w',mew=.3,label=l if k==0 else None); a.plot([np.median(v)]*2,[k+d-.15,k+d+.15],color=INK,lw=1.2)
-    a.set_xscale('log'); a.set_yticks(range(6),['shooting,\nequilibrium imposed','shooting,\nall bars free','linearised model','network, $\\lambda=0.1$','network, $\\lambda=1$','network, $\\lambda=10$']); a.invert_yaxis(); a.set_xlabel('force error / $e_0EA$'); a.legend(ncol=2,loc='upper center',bbox_to_anchor=(.4,1.15)); a.grid(axis='y',visible=False); save(f,'fig_est')
+    a.set_xscale('log'); a.set_yticks(range(6),['shooting,\nequilibrium imposed','shooting,\nall bars free','linearised model','network, $\\kappa=0.1$','network, $\\kappa=1$','network, $\\kappa=10$']); a.invert_yaxis(); a.set_xlabel('force error / $e_0EA$'); a.legend(ncol=2,loc='upper center',bbox_to_anchor=(.4,1.15)); a.grid(axis='y',visible=False); save(f,'fig_est')
 def offset():
     R=np.array(rd('offset')[1]).astype(float)[1:]; f,a=plt.subplots(figsize=(3.45,1.75)); a.semilogy(R[:,0]/2*100,R[:,4],'s-',ms=4,color=O,label='all other parameters known'); a.semilogy(R[:,0]/2*100,R[:,6],'o-',ms=4,color=B,label='every $EA$ unknown'); a.set_ylim(5e-6,3e-2); a.set_xlabel('half-width of the mast head / mast height (%)'); a.set_ylabel('relative record change'); a.legend(ncol=2,loc='upper center',borderpad=0); save(f,'fig_offset')
 def ml():
@@ -95,25 +95,5 @@ def ml():
     a=ax[3]; t=np.array(A[0]['true'])[:,5]*.577; a.plot(t,np.array(A[0]['pred_none'])[:,5]*.577,'o',ms=1.6,color=O,mec='none',alpha=.7); a.plot(t,np.array(A[0]['pred_gauges'])[:,5]*.577,'o',ms=1.6,color=G,mec='none',alpha=.7); a.plot([-1,1],[-1,1],color=MUT,lw=.6); a.set_xlabel('true amplitude in $K$'); a.set_ylabel('network output'); a.set_xlim(-1.05,1.05); a.set_ylim(-1.3,1.3)
     a.plot([],[],'o',ms=3,color=O,label='no gauges'); a.plot([],[],'o',ms=3,color=G,label='two gauges'); a.legend(loc='lower center',bbox_to_anchor=(.5,.97),ncol=2,handletextpad=0,columnspacing=.4,borderpad=0,fontsize=6.5); tag(a,'(d)',-.3,1.12)
     save(f,'fig_ml')
-def flow():
-    """flow charts of Algorithms 1 (certificate) and 2 (pipeline)"""
-    from matplotlib.patches import FancyBboxPatch
-    f=plt.figure(figsize=(7.1,3.55)); a=f.add_axes([0,0,1,1]); a.set_xlim(0,142); a.set_ylim(0,71); a.set_axis_off(); h,g=8.,3.4; ys=[59.5-k*(h+g) for k in range(6)]
-    def box(x,w,y,t,sub,new=False): a.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0,rounding_size=1',fc='#efecfd' if new else 'w',ec=V if new else MUT,lw=.9 if new else .6)); a.text(x+w/2,y+h*.66,t,ha='center',va='center',fontsize=7.5,fontweight='bold',color=INK); a.text(x+w/2,y+h*.27,sub,ha='center',va='center',fontsize=6.5,color=MUT)
-    def arr(p,q,head=True): a.annotate('',q,p,arrowprops=dict(arrowstyle='-|>' if head else '-',color=INK,lw=.7,shrinkA=0,shrinkB=0,mutation_scale=6))
-    def path(P):
-        for p,q in zip(P[:-2],P[1:-1]): a.plot(*zip(p,q),color=INK,lw=.7,solid_capstyle='round')
-        arr(P[-2],P[-1])
-    x,w=6,48; c=x+w/2
-    for y,(t,sub,n) in zip(ys,(('Build the model','geometry, anchors, masses, sensors',0),('Count the hidden patterns','$\\dim\\,K$ from the anchor positions, no data',1),('Fit the record','simulate, compare, Levenberg–Marquardt step',0),('Misfit at most 1.1?','yes: continue',0),('Build the confidence set','95 % ellipsoid, unbounded along $K$',0),('Certify the load','chart (b)',1))): box(x,w,y,t,sub,n)
-    for k in range(5): arr((c,ys[k]),(c,ys[k+1]+h))
-    path([(x+w,ys[3]+h/2),(x+w+5,ys[3]+h/2),(x+w+5,ys[2]+h/2),(x+w,ys[2]+h/2)]); a.text(x+w+6,ys[3]+h+g/2,'no: new starting\npoint (up to 12)',fontsize=6.5,va='center',color=MUT); a.text(1,68.5,'(a)',fontweight='bold',fontsize=9)
-    x,w=83,44; c=x+w/2
-    for y,(t,sub,n) in zip(ys,(('Start at rest, zero load','identified state and confidence set',0),('Tangent stiffness positive?','identified state at the current load',0),('Bound the change over the set','relative change $\\eta_j<1$?',1),('Find the guaranteed ball','room for every state? guys taut?',1),('Raise the load one step','balls must overlap, else halve the step',0),('Certified load','last load reached',1))): box(x,w,y,t,sub,n)
-    for k in range(4): arr((c,ys[k]),(c,ys[k+1]+h))
-    path([(x,ys[4]+h/2),(x-5,ys[4]+h/2),(x-5,ys[1]+h/2),(x,ys[1]+h/2)]); a.text(x-6,ys[2]+h+g/2,'repeat',fontsize=6.5,ha='right',va='center',color=MUT)
-    for k in(1,2,3): a.plot([x+w,x+w+5],[ys[k]+h/2]*2,color=INK,lw=.7)
-    path([(x+w+5,ys[1]+h/2),(x+w+5,ys[5]+h/2),(x+w,ys[5]+h/2)]); a.text(x+w+6,ys[3]+h/2,'no:\nstop',fontsize=6.5,va='center',color=MUT); a.text(72,68.5,'(b)',fontweight='bold',fontsize=9)
-    save(f,'fig_flow')
 if __name__=='__main__':
     for n in sys.argv[1:]: globals()[n]()

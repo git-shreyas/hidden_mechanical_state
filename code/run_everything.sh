@@ -10,4 +10,4 @@ $PY exp_amend2.py > results/amend2.txt
 $PY summary.py 1 20 > results/summary.txt
 # additional machine-learning runs, outside the fixed protocol
 for j in PINN AMO; do seq 1 20 | xargs -P 8 -I{} $PY exp_ml_extra.py $j {} > /dev/null; done
-$PY figures.py models nets flow ml pair rank blind cert est offset
+$PY figures.py models nets ml pair rank blind cert est offset
