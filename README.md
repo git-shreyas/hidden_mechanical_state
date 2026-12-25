@@ -21,4 +21,6 @@ cd code
 sh run_everything.sh
 ```
 
+Archived version 1.0.0: https://doi.org/10.5281/zenodo.25636996 (all versions: https://doi.org/10.5281/zenodo.25636995).
+
 Licence: MIT (see `LICENSE`).
