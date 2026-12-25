@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite this archive."
+type: software
+title: "hidden_mechanical_state: code and results for 'Can Machine Learning Infer the Internal Forces of Lattice Structures From Vibration? Exact Identifiability, Sensor Selection and Certified Stability'"
+abstract: "Python code, test protocol and result files of a simulation study on the identifiability of stiffness and prestress in lattices of elastic bars from vibration records. Includes the inversion model with exact sensitivities, an independent reference solver, the stability certificate, least-squares, physics-informed and amortised network estimators, the protocol fixed before the confirmatory runs with its amendments, all result files for seeds 1 to 20, and the scripts that write the figures."
+authors:
+  - given-names: "Shreyas"
+    family-names: "A V"
+  - given-names: "M B"
+    family-names: "Ananthayya"
+  - given-names: "P K"
+    family-names: "Umesha"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: MIT
+repository-code: "https://github.com/git-shreyas/hidden_mechanical_state"
+keywords:
+  - identifiability
+  - prestress
+  - system identification
+  - physics-informed neural networks
+  - stability
+  - lattice structures
