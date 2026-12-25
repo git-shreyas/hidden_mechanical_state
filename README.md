@@ -2,7 +2,7 @@
 
 Code, protocol and result files for the manuscript
 
-> A V Shreyas, M B Ananthayya, P K Umesha, "Can Machine Learning Infer the Internal Forces of Lattice Structures From Vibration? Exact Identifiability, Sensor Selection and Certified Stability" (in preparation).
+> A V Shreyas, M B Ananthayya, P K Umesha, "Can Machine Learning Infer the Internal Forces of Lattice Structures From Vibration? Exact Identifiability, Sensor Selection, and Certified Stability" (in preparation).
 
 The study asks which changes of stiffness and prestress of a lattice of elastic bars can be detected from vibration records, how many force sensors resolve the rest, and what can be guaranteed about stability from uncertain identified parameters. All records are simulated.
 

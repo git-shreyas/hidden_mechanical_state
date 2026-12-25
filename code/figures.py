@@ -70,7 +70,7 @@ def est():
     for k,m in enumerate(M):
         r=[q for q in R if q['method']==m and q['start']==0]
         for d,key,c,s,l in((-.16,'err_t_visible',B,'o','visible part'),(.16,'err_t_hidden',O,'s','part in $K$')): v=num(r,key); a.plot(v,k+d+rng.uniform(-.07,.07,len(v)),s,ms=3,color=c,mec='w',mew=.3,label=l if k==0 else None); a.plot([np.median(v)]*2,[k+d-.15,k+d+.15],color=INK,lw=1.2)
-    a.set_xscale('log'); a.set_yticks(range(6),['shooting,\nequilibrium imposed','shooting,\nall bars free','linearised model','network, $\\kappa=0.1$','network, $\\kappa=1$','network, $\\kappa=10$']); a.invert_yaxis(); a.set_xlabel('force error / $e_0EA$'); a.legend(ncol=2,loc='upper center',bbox_to_anchor=(.4,1.15)); a.grid(axis='y',visible=False); save(f,'fig_est')
+    a.set_xscale('log'); a.set_yticks(range(6),['shooting,\nequilibrium imposed','shooting,\nall bars free','linearized model','network, $\\kappa=0.1$','network, $\\kappa=1$','network, $\\kappa=10$']); a.invert_yaxis(); a.set_xlabel('force error / $e_0EA$'); a.legend(ncol=2,loc='upper center',bbox_to_anchor=(.4,1.15)); a.grid(axis='y',visible=False); save(f,'fig_est')
 def offset():
     R=np.array(rd('offset')[1]).astype(float)[1:]; f,a=plt.subplots(figsize=(3.45,1.75)); a.semilogy(R[:,0]/2*100,R[:,4],'s-',ms=4,color=O,label='all other parameters known'); a.semilogy(R[:,0]/2*100,R[:,6],'o-',ms=4,color=B,label='every $EA$ unknown'); a.set_ylim(5e-6,3e-2); a.set_xlabel('half-width of the mast head / mast height (%)'); a.set_ylabel('relative record change'); a.legend(ncol=2,loc='upper center',borderpad=0); save(f,'fig_offset')
 def ml():
